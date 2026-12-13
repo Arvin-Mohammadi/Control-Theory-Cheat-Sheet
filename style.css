@@ -200,6 +200,21 @@ mjx-container[display="true"] {
     -webkit-overflow-scrolling: touch;
 }
 
+mjx-container:not([display="true"]) {
+    font-size: 0.8em !important;
+}
+
+@media (max-width: 600px) {
+    mjx-container:not([display="true"]) {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 0.75em !important;
+    }
+}
+
 /* Add after the mjx-container[display="true"] rule */
 mjx-container[display="true"] mjx-mtable {
     border-collapse: separate;
