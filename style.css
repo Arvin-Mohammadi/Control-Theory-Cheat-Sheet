@@ -10,6 +10,8 @@
 
 * {
     box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--highlight) transparent;
 }
 
 body {
@@ -134,13 +136,59 @@ blockquote cite {
 }
 
 /* ╔══════════════════════════════════════════════════════════════════╗
+   ║  COLLAPSIBLE                                                     ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.collapsible {
+    margin: 2em 0 0.6em;
+}
+
+.collapsible > summary {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 1.2em;
+    font-weight: 300;
+    opacity: 0.5;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.collapsible[open] > summary {
+    margin-bottom: 1em;
+}
+
+.collapsible > summary::-webkit-details-marker {
+    display: none;
+}
+
+.collapsible > summary .toggle {
+    display: inline-block;
+    font-size: 0.75em;
+    transition: transform 0.15s ease;
+}
+
+.collapsible[open] > summary .toggle {
+    transform: rotate(90deg);
+}
+
+.collapsible > summary .line {
+    flex: 1;
+    height: 0;
+    border-bottom: 1px solid currentColor;
+    opacity: 0.67;
+    margin: 0 15px;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
    ║  MATH                                                      ║
    ╚══════════════════════════════════════════════════════════════════╝ */
 
 /* Prevent MathJax from blowing out the layout on mobile */
 mjx-container {
     max-width: 100%;
-    font-size: 0.95em;
 }
 
 mjx-container[display="true"] {
@@ -148,7 +196,18 @@ mjx-container[display="true"] {
     overflow-x: auto;
     overflow-y: hidden;
     padding: 0.25em 0;
+    font-size: 1.2em !important;
     -webkit-overflow-scrolling: touch;
+}
+
+mjx-container:not([display="true"]) {
+    font-size: 1em !important;
+}
+
+/* Add after the mjx-container[display="true"] rule */
+mjx-container[display="true"] mjx-mtable {
+    border-collapse: separate;
+    border-spacing: 0 0.6em;
 }
 
 /* Let long formulas in the property list wrap under their label */
@@ -251,4 +310,26 @@ th {
 .site-footer a:hover,
 .site-footer a:active {
     opacity: 0.8;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  SCROLLER                                                        ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--highlight);
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
 }

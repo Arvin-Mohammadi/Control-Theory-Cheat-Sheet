@@ -116,6 +116,71 @@
                 information at every given frequency.
             </p>
 
+            <details class="collapsible">
+                <summary>
+                    <span class="toggle">▸</span>
+                    <span class="line"></span>
+                    <span class="label">Forward Fourier Transform Example</span>
+                </summary>
+
+                <p>Assuming that</p>
+                $$ f(t) = \cos t = \cos(2\pi\nu_0 t), \qquad \nu_0 =
+                \frac{1}{2\pi} $$
+
+                <br />
+
+                <p>Forward Fourier Transform is written as follows</p>
+                $$ \begin{aligned} F(\nu) ={}& \int_{-\infty}^{\infty}
+                f(t)\,e^{-j2\pi\nu t}\,dt \\[4pt] \xrightarrow{\;e^{-j2\pi\nu
+                t}=\cos(2\pi\nu t)-j\sin(2\pi\nu t)\;} \ ={}&
+                \int_{-\infty}^{\infty} f(t)\cos(2\pi\nu t)\,dt
+                -j\int_{-\infty}^{\infty} f(t)\sin(2\pi\nu t)\,dt \\[4pt]
+                \xrightarrow{\;f(t)=\cos(2\pi\nu_0 t)\;} \ ={}&
+                \int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\cos(2\pi\nu t)\,dt \\ &
+                \qquad -j\int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\sin(2\pi\nu
+                t)\,dt \end{aligned} $$
+
+                <br />
+
+                <p>
+                    Based on product to sum cosine formula $2\cos A\cos B =
+                    \cos(A+B) + \cos(A-B)$
+                </p>
+                $$ \cos(2\pi\nu_0 t)\cos(2\pi\nu t) =
+                \frac{1}{2}\left[\cos(2\pi(\nu_0-\nu)t) +
+                \cos(2\pi(\nu_0+\nu)t)\right] $$
+
+                <br />
+
+                <p>
+                    Based on product to sum sine formula $2\cos A\sin B =
+                    \sin(A+B) - \sin(A-B)$
+                </p>
+                $$ \cos(2\pi\nu_0 t)\sin(2\pi\nu t) =
+                \frac{1}{2}\left[\sin(2\pi(\nu_0+\nu)t) -
+                \sin(2\pi(\nu_0-\nu)t)\right] $$
+
+                <br />
+
+                <p>
+                    Given that $\int_{-\infty}^{\infty}\cos(2\pi a t)\,dt =
+                    \delta(a)$ and $\int_{-\infty}^{\infty}\sin(2\pi a t)\,dt =
+                    0$
+                </p>
+                $$ \begin{aligned} \int_{-\infty}^{\infty}\cos(2\pi\nu_0
+                t)\cos(2\pi\nu t)\,dt &= \frac{1}{2}\left[\delta(\nu_0-\nu) +
+                \delta(\nu_0+\nu)\right] \\ &=
+                \frac{1}{2}\left[\delta(\nu-\nu_0) + \delta(\nu+\nu_0)\right]
+                \\[8pt] \int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\sin(2\pi\nu
+                t)\,dt &= 0 \end{aligned} $$
+
+                <br />
+
+                <p>Therefore</p>
+                $$ F(\nu) = \frac{1}{2}\left[\delta(\nu-\nu_0) +
+                \delta(\nu+\nu_0)\right] $$
+            </details>
+
             <h2>Laplace Transform</h2>
 
             <table>
