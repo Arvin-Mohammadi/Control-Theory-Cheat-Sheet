@@ -200,10 +200,6 @@ mjx-container[display="true"] {
     -webkit-overflow-scrolling: touch;
 }
 
-mjx-container:not([display="true"]) {
-    font-size: 1em !important;
-}
-
 /* Add after the mjx-container[display="true"] rule */
 mjx-container[display="true"] mjx-mtable {
     border-collapse: separate;
