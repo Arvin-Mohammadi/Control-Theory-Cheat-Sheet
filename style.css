@@ -72,6 +72,22 @@ p {
     hyphens: auto;
 }
 
+i {
+    color: var(--highlight);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.95em;
+    margin: -0.4em 0 2em;
+    opacity: 0.6;
+}
+
+.subtitle a {
+    color: var(--highlight);
+    text-decoration: none;
+}
+
 ol {
     font-size: 1.2em;
     margin: 0 0 1em;
@@ -95,6 +111,55 @@ li {
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 0.5em;
+}
+
+blockquote {
+    margin: 1.5em 0;
+    padding: 0 0 0 1em;
+    border-left: 2px solid currentColor;
+}
+
+blockquote p {
+    margin: 0 0 0.25em;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+blockquote cite {
+    display: block;
+    font-size: 0.95em;
+    font-style: normal;
+    opacity: 0.6;
+    text-align: right;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  MATH                                                      ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* Prevent MathJax from blowing out the layout on mobile */
+mjx-container {
+    max-width: 100%;
+    font-size: 0.95em;
+}
+
+mjx-container[display="true"] {
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25em 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Let long formulas in the property list wrap under their label */
+.property-item {
+    flex-wrap: wrap;
+    gap: 0.25em 1em;
+}
+
+/* Let table cells with big integrals scroll instead of clipping */
+td {
+    overflow-x: auto;
 }
 
 /* ╔══════════════════════════════════════════════════════════════════╗
@@ -127,6 +192,31 @@ li {
     font-size: 0.85em;
     font-style: italic;
     text-align: left;
+    opacity: 0.6;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  TABLES                                                          ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+table {
+    width: 100%;
+    margin: 1.5em 0;
+    border-collapse: collapse;
+    font-size: 1.05em;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 0.75em 1em;
+    text-align: center;
+    vertical-align: middle;
+}
+
+th {
+    font-weight: 400;
+    font-size: 0.95em;
     opacity: 0.6;
 }
 

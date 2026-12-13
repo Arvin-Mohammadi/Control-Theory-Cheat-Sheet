@@ -10,10 +10,20 @@
         <main>
             <h1>Control Theory Cheat-Sheet</h1>
 
+            <p class="subtitle">
+                This cheat-sheet is inspired by
+                <a
+                    href="https://engineeringmedia.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Brian Douglas</a
+                >.
+            </p>
+
             <p>
                 <i>Control Systems</i> are mechanisms that steer a system to a
-                desired state or behavior and <i>Control Theory</i> is the
-                mathematical framework to design and analyze control systems.
+                desired state or behavior. <i>Control Theory</i> is the
+                mathematical framework to design and analyze them.
             </p>
 
             <span class="caption">Open-loop control System</span>
@@ -25,35 +35,41 @@
             <h2>Time and Frequency Domains</h2>
 
             <p>
-                A periodic signal, under reasonable conditions, can be
-                represented as an infinite sum of sinusoids at harmonics
-                (integer multiples) of its fundamental frequency. That
-                representation is called the Fourier Series. As $T \to \infty$,
-                the spacing between adjacent frequencies shrinks to zero and the
-                sum becomes an integral called the Fourier Transform. In other
-                words, any sufficiently well-behaved signal, repeating or not,
-                can be built by adding up sinusoids over a continuous range of
-                frequencies.
+                Any sinusoid can be described in the time domain as a function
+                of time, or in the frequency domain through its properties of
+                amplitude, frequency, and phase. Most physical signals however,
+                are more complex than simple sinusoids. Fourier Series, Fourier
+                Transform, and Laplace Transform all enable the mapping of
+                real-world signals into the frequency domain.
             </p>
 
-            <span class="caption">Time Domain Representation</span>
+            <span class="caption"
+                >Time Domain Representation of a Sinusoid</span
+            >
             <span
                 class="diagram"
                 data-src="images/sine-time-domain-representation.svg"
             ></span>
 
-            <span class="caption">Frequency Domain Representation</span>
+            <span class="caption"
+                >Frequency Domain Representation of a Sinusoid</span
+            >
             <span
                 class="diagram"
                 data-src="images/sine-frequency-domain-representation.svg"
             ></span>
 
             <p>
-                Any sinusoid can be described in the time domain as a function
-                of time, or in the frequency domain through its properties of
-                amplitude, frequency, and phase. The Fourier Transform extends
-                this idea so any well-behaved signal can be represented in the
-                frequency domain as a combination of sinusoids.
+                A periodic signal of frequency $f_0$, under reasonable
+                conditions, can be represented as an infinite sum of sinusoids
+                at harmonics (integer multiples) of its fundamental frequency.
+                That representation is called the <i>Fourier Series</i>. As $T
+                \to \infty$, the spacing between adjacent frequencies shrinks to
+                zero and the sum converts to an integral called the
+                <i>Fourier Transform</i>. Meaning, any well-behaved signal,
+                repeating or not, can be constructed from sinusoids over a
+                continuous range of frequencies, which in turn means they can be
+                represented in the frequendcy domain.
             </p>
 
             <span class="caption">Time Domain Representation</span>
@@ -68,12 +84,76 @@
                 data-src="images/periodic-signal-frequency-domain-representation.svg"
             ></span>
 
+            <h2>Fourier Transform</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forward Fourier Transform</th>
+                        <th>Inverse Fourier Transform</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            $$X(f) = \int_{-\infty}^{+\infty} x(t) e^{-j 2 \pi f
+                            t} \, dt$$
+                        </td>
+                        <td>
+                            $$x(t) = \int_{-\infty}^{+\infty} X(f) e^{j 2 \pi f
+                            t} \, dt$$
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The Forward Fourier Transform determines which sinusoids make up
+                a signal. The Inverse Fourier Transform reconstructs the signal
+                in the time domain from those sinusoids. $X(f)$ contains complex
+                numbers in order to represent both amplitude and phase
+                information at every given frequency.
+            </p>
+
+            <h2>Laplace Transform</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forward Laplace Transform</th>
+                        <th>Inverse Laplace Transform</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$$X(s) = \int_{0}^{\infty} x(t) e^{-st} \, dt$$</td>
+                        <td>
+                            $$x(t) = \frac{1}{2 \pi j} \int_{\sigma -
+                            j\infty}^{\sigma + j\infty} X(s) e^{st} \, ds$$
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The Laplace Transform generalizes the Fourier transform by using
+                $s = \sigma + j\omega$ which allows it to handle exponential
+                terms as well as sinusoids. .
+            </p>
+
             <h2>Linear Time-Invariant Systems</h2>
 
             <span class="caption">Linear Time-Invariant Systems</span>
             <span class="diagram" data-src="images/lti-system.svg"></span>
+
+            <blockquote>
+                <p>Linear systems are important because we can solve them.</p>
+                <cite>— Richard Feynman</cite>
+            </blockquote>
+
             <p>
-                Linear Time-Invariant (LTI) Systems have three core properties:
+                Linear Time-Invariant or LTI Systems are defined with three core
+                properties:
             </p>
             <ul class="property-list">
                 <li class="property-item">
@@ -90,16 +170,41 @@
                 </li>
             </ul>
             <p>
-                LTI Systems can be characterized through their impulse response.
+                The response of an LTI System to any arbitrary input can be
+                fully characterized through their impulse response.
             </p>
+
+            <span class="caption">Response to Impulse Input</span>
+            <span
+                class="diagram"
+                data-src="images/lti-system-impulse-response.svg"
+            ></span>
+            <span class="caption">Sum of Multiple Impulse Responses</span>
+            <span
+                class="diagram"
+                data-src="images/lti-system-impulse-response-sum.svg"
+            ></span>
 
             <h2>Transfer Functions</h2>
 
             <span class="caption">Transfer Function Block Diagram</span>
             <span
                 class="diagram"
-                data-src="images/periodic-signal-time-domain-representation.svg"
+                data-src="images/transfer-function.svg"
             ></span>
+
+            <p>
+                Considering the definition and properties of LTI Systems and
+                given an arbitrary input, the output can be calculated as an
+                infinite sum of impulse responses using the convolution
+                integral: $$y(t) = x(t) * g(t) = \int_{0}^{t} x(\tau) g(t -
+                \tau) \, d\tau$$ where $g(t)$ is the impulse response at time
+                zero with initial conditions set to zero. Applying the Laplace
+                Transform to the convolution integral results in the following:
+                $$X(s) G(s) = Y(s) \quad \text{or} \quad G(s) =
+                \frac{Y(s)}{X(s)}$$ where $G(s)$ is defined as the
+                <i>Transfer Function</i>.
+            </p>
         </main>
 
         <footer class="site-footer">

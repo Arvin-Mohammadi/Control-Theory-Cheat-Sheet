@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 215" role="img" aria-label="Input impulse train and output superposition">
+  
+  <g stroke="currentColor" stroke-width="2" fill="currentColor">
+    <line x1="50" y1="20" x2="50" y2="200" />
+    <line x1="40" y1="170" x2="280" y2="170" />
+    <line x1="80" y1="170" x2="80" y2="140" />
+    <circle cx="80" cy="137" r="3" fill="none" />
+    <line x1="130" y1="170" x2="130" y2="125" />
+    <circle cx="130" cy="122" r="3" fill="none" />
+    <line x1="180" y1="170" x2="180" y2="95" />
+    <circle cx="180" cy="92" r="3" fill="none" />
+  </g>
+  <g fill="currentColor" stroke="none" font-size="14">
+    <text x="45" y="35" text-anchor="end" font-weight="600">Input</text>
+    <text x="290" y="175">Time</text>
+  </g>
+  <g fill="currentColor" stroke="none" font-size="13">
+    <text x="80" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">0</tspan></text>
+    <text x="130" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">1</tspan></text>
+    <text x="180" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">2</tspan></text>
+  </g>
+
+  
+  <g transform="translate(360 0)">
+    <g stroke="currentColor" stroke-width="2" fill="currentColor">
+      <line x1="50" y1="20" x2="50" y2="200" />
+      <line x1="40" y1="170" x2="320" y2="170" />
+    </g>
+    <g fill="currentColor" stroke="none" font-size="14">
+      <text x="45" y="35" text-anchor="end" font-weight="600">Output</text>
+      <text x="330" y="175">Time</text>
+    </g>
+    <g fill="currentColor" stroke="none" font-size="13">
+      <text x="80" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">0</tspan></text>
+      <text x="130" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">1</tspan></text>
+      <text x="180" y="190" text-anchor="middle">t<tspan dy="3" font-size="10">2</tspan></text>
+    </g>
+
+    
+    <g stroke="currentColor" stroke-width="1.5" opacity="0.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 80 170 L 80 137 C 95 145, 110 150, 125 154 C 145 159, 165 162, 185 164" />
+      <path d="M 185 164 C 210 166, 235 168, 260 169" stroke-dasharray="4,3" />
+      <path d="M 130 170 L 130 122 C 145 134, 160 142, 175 148 C 188 152, 201 156, 214 158" />
+      <path d="M 214 158 C 235 162, 255 165, 275 166" stroke-dasharray="4,3" />
+      <path d="M 180 170 L 180 92 C 195 110, 210 122, 225 130 C 235 135, 245 139, 255 142" />
+      <path d="M 255 142 C 275 148, 295 152, 315 154" stroke-dasharray="4,3" />
+    </g>
+
+    
+    <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 50 170 L 80 170 L 80 137 C 95 145, 110 150, 130 154 L 130 106 C 145 122, 160 132, 180 138 L 180 58 C 210 100, 240 125, 270 138" />
+      <path d="M 270 138 C 285 144, 300 148, 315 150" stroke-dasharray="4,3" />
+    </g>
+  </g>
+</svg>
