@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Time and Frequency Domains</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main>
+            <h1>Control Theory Cheat-Sheet</h1>
+
+            <p>
+                <i>Control Systems</i> are mechanisms that steer a system to a
+                desired state or behavior and <i>Control Theory</i> is the
+                mathematical framework to design and analyze control systems.
+            </p>
+
+            <span class="caption">Open-loop control System</span>
+            <span class="diagram" data-src="images/open-loop.svg"></span>
+
+            <span class="caption">Closed-loop Control System</span>
+            <span class="diagram" data-src="images/closed-loop.svg"></span>
+
+            <h2>Time and Frequency Domains</h2>
+
+            <p>
+                A periodic signal, under reasonable conditions, can be
+                represented as an infinite sum of sinusoids at harmonics
+                (integer multiples) of its fundamental frequency. That
+                representation is called the Fourier Series. As $T \to \infty$,
+                the spacing between adjacent frequencies shrinks to zero and the
+                sum becomes an integral called the Fourier Transform. In other
+                words, any sufficiently well-behaved signal, repeating or not,
+                can be built by adding up sinusoids over a continuous range of
+                frequencies.
+            </p>
+
+            <span class="caption">Time Domain Representation</span>
+            <span
+                class="diagram"
+                data-src="images/sine-time-domain-representation.svg"
+            ></span>
+
+            <span class="caption">Frequency Domain Representation</span>
+            <span
+                class="diagram"
+                data-src="images/sine-frequency-domain-representation.svg"
+            ></span>
+
+            <p>
+                Any sinusoid can be described in the time domain as a function
+                of time, or in the frequency domain through its properties of
+                amplitude, frequency, and phase. The Fourier Transform extends
+                this idea so any well-behaved signal can be represented in the
+                frequency domain as a combination of sinusoids.
+            </p>
+
+            <span class="caption">Time Domain Representation</span>
+            <span
+                class="diagram"
+                data-src="images/periodic-signal-time-domain-representation.svg"
+            ></span>
+
+            <span class="caption">Frequency Domain Representation</span>
+            <span
+                class="diagram"
+                data-src="images/periodic-signal-frequency-domain-representation.svg"
+            ></span>
+
+            <h2>Linear Time-Invariant Systems</h2>
+
+            <span class="caption">Linear Time-Invariant Systems</span>
+            <span class="diagram" data-src="images/lti-system.svg"></span>
+            <p>
+                Linear Time-Invariant (LTI) Systems have three core properties:
+            </p>
+            <ul class="property-list">
+                <li class="property-item">
+                    <span>Homogeneity</span>
+                    <span>$a x(t) \to a y(t)$</span>
+                </li>
+                <li class="property-item">
+                    <span>Superposition</span>
+                    <span>$x_1(t) + x_2(t) \to y_1(t) + y_2(t)$</span>
+                </li>
+                <li class="property-item">
+                    <span>Time-invariance</span>
+                    <span>$x(t - a) \to y(t - a)$</span>
+                </li>
+            </ul>
+            <p>
+                LTI Systems can be characterized through their impulse response.
+            </p>
+
+            <h2>Transfer Functions</h2>
+
+            <span class="caption">Transfer Function Block Diagram</span>
+            <span
+                class="diagram"
+                data-src="images/periodic-signal-time-domain-representation.svg"
+            ></span>
+        </main>
+
+        <footer class="site-footer">
+            <a href="https://github.com/Arvin-Mohammadi">Arvin Mohammadi</a>
+        </footer>
+
+        <script src="script.js" defer></script>
+    </body>
+</html>

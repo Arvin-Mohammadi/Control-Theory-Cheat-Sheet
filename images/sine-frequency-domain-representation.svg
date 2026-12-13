@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" role="img"
+     aria-label="Frequency domain representation: amplitude and phase spectra">
+  <!-- Amplitude spectrum -->
+  <g stroke="currentColor" fill="currentColor">
+    <line x1="30" y1="20" x2="30" y2="100" stroke-width="2" />
+    <line x1="20" y1="90" x2="160" y2="90" stroke-width="2" />
+  </g>
+  <g fill="currentColor" stroke="none">
+    <text x="38" y="25" font-size="13">Amplitude</text>
+    <text x="165" y="94" font-size="13">Frequency</text>
+  </g>
+  <line x1="75" y1="90" x2="75" y2="45" stroke="var(--highlight)" stroke-width="2" />
+  <circle cx="75" cy="45" r="3" fill="var(--highlight)" stroke="none" />
+  <g fill="var(--highlight)" stroke="none">
+    <text x="82" y="48" font-size="13">A</text>
+    <text x="65" y="110" font-size="12">ω = 1/T</text>
+  </g>
+
+  <!-- Phase spectrum -->
+  <g transform="translate(280 0)" stroke="currentColor" fill="currentColor">
+    <line x1="30" y1="20" x2="30" y2="100" stroke-width="2" />
+    <line x1="20" y1="90" x2="160" y2="90" stroke-width="2" />
+  </g>
+  <g transform="translate(280 0)" fill="currentColor" stroke="none">
+    <text x="38" y="25" font-size="13">Phase</text>
+    <text x="165" y="94" font-size="13">Frequency</text>
+  </g>
+  <g transform="translate(280 0)">
+    <line x1="75" y1="90" x2="75" y2="60" stroke="var(--highlight)" stroke-width="2" />
+    <circle cx="75" cy="60" r="3" fill="var(--highlight)" stroke="none" />
+  </g>
+  <g transform="translate(280 0)" fill="var(--highlight)" stroke="none">
+    <text x="82" y="60" font-size="14" font-style="italic">φ</text>
+    <text x="65" y="110" font-size="12">ω = 1/T</text>
+  </g>
+</svg>

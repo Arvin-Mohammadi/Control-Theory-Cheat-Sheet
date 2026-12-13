@@ -1,0 +1,55 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 0 760 230" role="img"
+     aria-label="Closed-loop control system with feedback">
+  <!-- Text labels -->
+  <g fill="currentColor" stroke="none">
+    <text x="0"   y="85" font-size="16" font-weight="600">Reference</text>
+    <text x="620" y="85" font-size="16" font-weight="600">Output</text>
+
+    <text x="300" y="85" font-size="16" font-weight="600" text-anchor="middle">Controller</text>
+    <text x="490" y="85" font-size="16" font-weight="600" text-anchor="middle">System</text>
+
+    <text x="188" y="67"  font-size="14">Error</text>
+    <text x="330" y="201" font-size="14">Feedback</text>
+
+    <text x="142" y="78" font-size="14" font-weight="600" text-anchor="middle">+</text>
+    <text x="150" y="90" font-size="14" font-weight="600" text-anchor="middle">−</text>
+  </g>
+
+  <!-- Boxes -->
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="240" y="55" width="120" height="50" />
+    <rect x="430" y="55" width="120" height="50" />
+  </g>
+
+  <!-- Summing junction -->
+  <circle cx="150" cy="80" r="17" fill="none" stroke="currentColor" stroke-width="2" />
+
+  <!-- Signal path arrows -->
+  <g stroke="currentColor" stroke-width="2" fill="currentColor">
+    <!-- Reference → junction -->
+    <line x1="78"  y1="80" x2="121" y2="80" />
+    <polygon points="121,73 132,80 121,87" stroke="none" />
+
+    <!-- Junction → controller -->
+    <line x1="168" y1="80" x2="229" y2="80" />
+    <polygon points="229,73 240,80 229,87" stroke="none" />
+
+    <!-- Controller → system -->
+    <line x1="360" y1="80" x2="419" y2="80" />
+    <polygon points="419,73 430,80 419,87" stroke="none" />
+
+    <!-- System → output -->
+    <line x1="550" y1="80" x2="609" y2="80" />
+    <polygon points="609,73 620,80 609,87" stroke="none" />
+
+    <!-- Feedback path: down → left → up → into junction -->
+    <line x1="580" y1="80"  x2="580" y2="180" />
+    <line x1="580" y1="180" x2="150" y2="180" />
+    <line x1="150" y1="180" x2="150" y2="108" />
+    <polygon points="144,108 156,108 150,98" stroke="none" />
+  </g>
+
+  <!-- Branch point -->
+  <circle cx="580" cy="80" r="4" fill="currentColor" stroke="none" />
+</svg>

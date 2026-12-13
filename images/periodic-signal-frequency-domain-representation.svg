@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" role="img"
+     aria-label="Frequency domain representation of two summed sinusoids">
+  <!-- Amplitude spectrum -->
+  <g stroke="currentColor" fill="currentColor">
+    <line x1="30" y1="20" x2="30" y2="100" stroke-width="2" />
+    <line x1="20" y1="90" x2="170" y2="90" stroke-width="2" />
+    <line x1="80" y1="90" x2="80" y2="45" stroke-width="2" />
+    <circle cx="80" cy="45" r="3" />
+    <line x1="140" y1="90" x2="140" y2="65" stroke-width="2" />
+    <circle cx="140" cy="65" r="3" />
+  </g>
+  <g fill="currentColor" stroke="none">
+    <text x="38" y="25" font-size="13">Amplitude</text>
+    <text x="175" y="94" font-size="13">Frequency</text>
+    <text x="87" y="48" font-size="13">A₁</text>
+    <text x="75" y="110" font-size="12" text-anchor="middle">ω₁</text>
+    <text x="147" y="68" font-size="13">A₂</text>
+    <text x="135" y="110" font-size="12" text-anchor="middle">ω₂</text>
+  </g>
+
+  <!-- Phase spectrum -->
+  <g transform="translate(280 0)" stroke="currentColor" fill="currentColor">
+    <line x1="30" y1="20" x2="30" y2="100" stroke-width="2" />
+    <line x1="20" y1="90" x2="170" y2="90" stroke-width="2" />
+    <line x1="80" y1="90" x2="80" y2="50" stroke-width="2" />
+    <circle cx="80" cy="50" r="3" />
+    <line x1="140" y1="90" x2="140" y2="70" stroke-width="2" />
+    <circle cx="140" cy="70" r="3" />
+  </g>
+  <g transform="translate(280 0)" fill="currentColor" stroke="none">
+    <text x="38" y="25" font-size="13">Phase</text>
+    <text x="175" y="94" font-size="13">Frequency</text>
+    <text x="87" y="53" font-size="14" font-style="italic">φ₁</text>
+    <text x="75" y="110" font-size="12" text-anchor="middle">ω₁</text>
+    <text x="147" y="73" font-size="14" font-style="italic">φ₂</text>
+    <text x="135" y="110" font-size="12" text-anchor="middle">ω₂</text>
+  </g>
+</svg>

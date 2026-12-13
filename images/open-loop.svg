@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" role="img" aria-label="Open-loop control system">
+  <g font-size="16" font-weight="600" fill="currentColor" stroke="none">
+    <text x="20"  y="45.5" text-anchor="start">Input</text>
+    <text x="199" y="45.5" text-anchor="middle">System</text>
+    <text x="338" y="45.5" text-anchor="start">Output</text>
+  </g>
+
+  <rect x="140" y="14" width="118" height="52" fill="none" stroke="currentColor" stroke-width="2" />
+
+  <g stroke="currentColor" stroke-width="2" fill="currentColor">
+    <line x1="70"  y1="40" x2="120" y2="40" />
+    <polygon points="120,34 130,40 120,46" stroke="none" />
+    <line x1="268" y1="40" x2="318" y2="40" />
+    <polygon points="318,34 328,40 318,46" stroke="none" />
+  </g>
+</svg>

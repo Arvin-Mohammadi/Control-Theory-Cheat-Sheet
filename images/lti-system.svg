@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" role="img" aria-label="LTI System block diagram">
+  <g font-size="16" font-weight="600" fill="currentColor" stroke="none">
+    <text x="70"  y="45.5" text-anchor="end" font-style="italic">x(t)</text>
+    <text x="210" y="45.5" text-anchor="middle">LTI System</text>
+    <text x="350" y="45.5" text-anchor="start" font-style="italic">y(t)</text>
+  </g>
+
+  <rect x="140" y="14" width="140" height="52" fill="none" stroke="currentColor" stroke-width="2" />
+
+  <g stroke="currentColor" stroke-width="2" fill="currentColor">
+    <line x1="80"  y1="40" x2="120" y2="40" />
+    <polygon points="120,34 130,40 120,46" stroke="none" />
+    <line x1="290" y1="40" x2="330" y2="40" />
+    <polygon points="330,34 340,40 330,46" stroke="none" />
+  </g>
+</svg>
