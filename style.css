@@ -183,21 +183,27 @@ blockquote cite {
 }
 
 /* ╔══════════════════════════════════════════════════════════════════╗
-   ║  MATH                                                      ║
+   ║  MATH                                                            ║
    ╚══════════════════════════════════════════════════════════════════╝ */
 
-/* Prevent MathJax from blowing out the layout on mobile */
 mjx-container {
     max-width: 100%;
 }
 
 mjx-container[display="true"] {
     display: block;
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 0.25em 0;
     font-size: 1.2em !important;
-    -webkit-overflow-scrolling: touch;
+}
+
+mjx-container[display="true"] > mjx-math {
+    display: block;
+    width: max-content;
+    min-width: 100%;
 }
 
 mjx-container:not([display="true"]) {
@@ -215,21 +221,26 @@ mjx-container:not([display="true"]) {
     }
 }
 
-/* Add after the mjx-container[display="true"] rule */
 mjx-container[display="true"] mjx-mtable {
     border-collapse: separate;
     border-spacing: 0 0.6em;
 }
 
-/* Let long formulas in the property list wrap under their label */
 .property-item {
     flex-wrap: wrap;
     gap: 0.25em 1em;
 }
 
-/* Let table cells with big integrals scroll instead of clipping */
+.property-item > * {
+    min-width: 0;
+}
+
 td {
     overflow-x: auto;
+}
+
+.collapsible > summary > * {
+    min-width: 0;
 }
 
 /* ╔══════════════════════════════════════════════════════════════════╗

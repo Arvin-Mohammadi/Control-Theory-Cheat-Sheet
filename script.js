@@ -17,3 +17,14 @@ document.querySelectorAll(".diagram").forEach(async (el) => {
   const res = await fetch(el.dataset.src);
   el.innerHTML = await res.text();
 });
+
+document.querySelectorAll("details.collapsible").forEach((d) => {
+  let done = false;
+  d.addEventListener("toggle", () => {
+    if (d.open && !done && window.MathJax?.typesetPromise) {
+      MathJax.typesetPromise([d]).then(() => {
+        done = true;
+      });
+    }
+  });
+});
