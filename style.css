@@ -191,19 +191,14 @@ mjx-container {
 }
 
 mjx-container[display="true"] {
-    display: block;
+    display: flex;
+    justify-content: safe center;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 0.25em 0;
     font-size: 1.2em !important;
-}
-
-mjx-container[display="true"] > mjx-math {
-    display: block;
-    width: max-content;
-    min-width: 100%;
 }
 
 mjx-container:not([display="true"]) {
