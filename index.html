@@ -6,6 +6,17 @@
         <title>Control Theory Cheat-Sheet</title>
         <link rel="icon" type="image/png" href="images/icon.png" />
         <link rel="stylesheet" href="style.css" />
+        <script>
+            (function () {
+                const saved = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+                if (saved === "dark" || (!saved && prefersDark)) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            })();
+        </script>
     </head>
     <body>
         <main>
@@ -36,12 +47,13 @@
             <h2>Time and Frequency Domains</h2>
 
             <p>
-                Any sinusoid can be described in the time domain as a function
-                of time, or in the frequency domain through its properties of
-                amplitude, frequency, and phase. Most physical signals however,
-                are more complex than simple sinusoids. Fourier Series, Fourier
-                Transform, and Laplace Transform all enable the mapping of
-                real-world signals into the frequency domain.
+                Any sinusoid can be described in the <i>Time Domain</i> as a
+                function of time, or in the <i>Frequency Domain</i> through its
+                properties of amplitude, frequency, and phase. Most physical
+                signals however, are more complex than simple sinusoids. Fourier
+                Series, Fourier Transform, and Laplace Transform all enable the
+                mapping of real-world signals into the frequency domain despite
+                the fact.
             </p>
 
             <span class="caption"
@@ -59,18 +71,18 @@
                 class="diagram"
                 data-src="images/sine-frequency-domain-representation.svg"
             ></span>
-
             <p>
-                A periodic signal of frequency $f_0$, under reasonable
-                conditions, can be represented as an infinite sum of sinusoids
-                at harmonics (integer multiples) of its fundamental frequency.
-                That representation is called the <i>Fourier Series</i>. As $T
-                \to \infty$, the spacing between adjacent frequencies shrinks to
-                zero and the sum converts to an integral called the
-                <i>Fourier Transform</i>. Meaning, any well-behaved signal,
-                repeating or not, can be constructed from sinusoids over a
-                continuous range of frequencies, which in turn means they can be
-                represented in the frequendcy domain.
+                A periodic signal $x(t)$ of period $T$, fundamental angular
+                frequency $\omega_0 = 2\pi/T$, under reasonable conditions, can
+                be represented as an infinite sum of sinusoids at harmonics
+                (integer multiples) of its fundamental frequency. That
+                representation is called the <i>Fourier Series</i>. $$ x(t) =
+                \sum_{n=-\infty}^{\infty} c_n \, e^{j n \omega_0 t}, \qquad c_n
+                = \frac{1}{T} \int_{0}^{T} x(t) \, e^{-j n \omega_0 t} \, dt $$
+                where $c_n$ are the complex Fourier coefficients, encoding the
+                amplitude and phase of the $n$-th harmonic. Note that in the
+                following diagram $\omega_1 = \omega_0$ and $\omega_2 =
+                2\omega_0$.
             </p>
 
             <span class="caption">Time Domain Representation</span>
@@ -85,37 +97,51 @@
                 data-src="images/periodic-signal-frequency-domain-representation.svg"
             ></span>
 
-            <h2>Fourier Transform</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Forward Fourier Transform</th>
-                        <th>Inverse Fourier Transform</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            $$X(f) = \int_{-\infty}^{+\infty} x(t) e^{-j 2 \pi f
-                            t} \, dt$$
-                        </td>
-                        <td>
-                            $$x(t) = \int_{-\infty}^{+\infty} X(f) e^{j 2 \pi f
-                            t} \, dt$$
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
             <p>
-                The Forward Fourier Transform determines which sinusoids make up
-                a signal. The Inverse Fourier Transform reconstructs the signal
-                in the time domain from those sinusoids. $X(f)$ contains complex
+                As $T \to \infty$ and $\omega_0 \to 0$, the spacing between
+                adjacent frequencies shrinks to nothing and the sum converts to
+                an integral called the
+                <i>Fourier Transform</i>. Meaning, any well-behaved signal,
+                repeating or not, can be constructed from sinusoids over a
+                continuous range of frequencies, which in turn means they can be
+                represented in the frequendcy domain as such.
+            </p>
+            <p>
+                $$ \underbrace{X(j\omega) = \int_{-\infty}^{+\infty} x(t) \,
+                e^{-j \omega t} \, dt}_{\text{Forward Fourier Transform}} \qquad
+                \underbrace{x(t) = \frac{1}{2\pi} \int_{-\infty}^{+\infty}
+                X(j\omega) \, e^{j \omega t} \, d\omega}_{\text{Inverse Fourier
+                Transform}} $$
+            </p>
+            <p>
+                The forward Fourier transform determines which sinusoids make up
+                a signal, while the inverse Fourier transform reconstructs the
+                signal as a function of time from those sinusoids. $X(j\omega)$,
+                similar to the variable previously named $c_n$, contains complex
                 numbers in order to represent both amplitude and phase
-                information at every given frequency.
+                information at any given frequency.
             </p>
 
+            <p>
+                $$ \underbrace{X(s) = \int_{0}^{\infty} x(t) \, e^{-st} \,
+                dt}_{\text{Forward Laplace Transform}} \qquad \underbrace{x(t) =
+                \frac{1}{2 \pi j} \int_{\sigma - j\infty}^{\sigma + j\infty}
+                X(s) \, e^{st} \, ds}_{\text{Inverse Laplace Transform}} $$
+            </p>
+
+            <p>
+                The <i>Laplace Transform</i> generalizes the Fourier transform
+                by using $s = \sigma + j\omega$ which allows it to handle
+                exponential terms as well as sinusoids. This is extremely
+                important since the world of engineering and physical systems
+                are ruled by differential equations, solution to which can
+                either be sinusoids or exponentials due to the functions not
+                changing shape upon derivation. Sinusoids and exponentials are
+                the only two functions that exhibit such behavior. $X(s)$,
+                similar to the variable previously named $X(j\omega)$, contains
+                complex numbers in order to represent both amplitude and phase
+                information at any given $s$.
+            </p>
             <details class="collapsible">
                 <summary>
                     <span class="toggle">▸</span>
@@ -124,20 +150,19 @@
                 </summary>
 
                 <p>Assuming that</p>
-                $$ f(t) = \cos t = \cos(2\pi\nu_0 t), \qquad \nu_0 =
-                \frac{1}{2\pi} $$
+                $$ x(t) = \cos t = \cos(\omega_0 t), \qquad \omega_0 = 1 $$
 
                 <br />
 
                 <p>Forward Fourier Transform is written as follows</p>
-                $$ \begin{aligned} F(\nu) ={}& \int_{-\infty}^{\infty}
-                f(t)\,e^{-j2\pi\nu t}\,dt \\[4pt] \xrightarrow{\;e^{-j2\pi\nu
-                t}=\cos(2\pi\nu t)-j\sin(2\pi\nu t)\;} \ ={}&
-                \int_{-\infty}^{\infty} f(t)\cos(2\pi\nu t)\,dt
-                -j\int_{-\infty}^{\infty} f(t)\sin(2\pi\nu t)\,dt \\[4pt]
-                \xrightarrow{\;f(t)=\cos(2\pi\nu_0 t)\;} \ ={}&
-                \int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\cos(2\pi\nu t)\,dt \\ &
-                \qquad -j\int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\sin(2\pi\nu
+                $$ \begin{aligned} X(j\omega) ={}& \int_{-\infty}^{\infty}
+                x(t)\,e^{-j\omega t}\,dt \\[4pt] \xrightarrow{\;e^{-j\omega
+                t}=\cos(\omega t)-j\sin(\omega t)\;} \ ={}&
+                \int_{-\infty}^{\infty} x(t)\cos(\omega t)\,dt
+                -j\int_{-\infty}^{\infty} x(t)\sin(\omega t)\,dt \\[4pt]
+                \xrightarrow{\;x(t)=\cos(\omega_0 t)\;} \ ={}&
+                \int_{-\infty}^{\infty}\cos(\omega_0 t)\cos(\omega t)\,dt \\ &
+                \qquad -j\int_{-\infty}^{\infty}\cos(\omega_0 t)\sin(\omega
                 t)\,dt \end{aligned} $$
 
                 <br />
@@ -146,9 +171,9 @@
                     Based on product to sum cosine formula $2\cos A\cos B =
                     \cos(A+B) + \cos(A-B)$
                 </p>
-                $$ \cos(2\pi\nu_0 t)\cos(2\pi\nu t) =
-                \frac{1}{2}\left[\cos(2\pi(\nu_0-\nu)t) +
-                \cos(2\pi(\nu_0+\nu)t)\right] $$
+                $$ \cos(\omega_0 t)\cos(\omega t) =
+                \frac{1}{2}\left[\cos((\omega_0-\omega)t) +
+                \cos((\omega_0+\omega)t)\right] $$
 
                 <br />
 
@@ -156,70 +181,42 @@
                     Based on product to sum sine formula $2\cos A\sin B =
                     \sin(A+B) - \sin(A-B)$
                 </p>
-                $$ \cos(2\pi\nu_0 t)\sin(2\pi\nu t) =
-                \frac{1}{2}\left[\sin(2\pi(\nu_0+\nu)t) -
-                \sin(2\pi(\nu_0-\nu)t)\right] $$
+                $$ \cos(\omega_0 t)\sin(\omega t) =
+                \frac{1}{2}\left[\sin((\omega_0+\omega)t) -
+                \sin((\omega_0-\omega)t)\right] $$
 
                 <br />
 
                 <p>
-                    Given that $\int_{-\infty}^{\infty}\cos(2\pi a t)\,dt =
-                    \delta(a)$ and $\int_{-\infty}^{\infty}\sin(2\pi a t)\,dt =
-                    0$
+                    Given that $\int_{-\infty}^{\infty}\cos(\omega t)\,dt =
+                    2\pi\delta(\omega)$ and $\int_{-\infty}^{\infty}\sin(\omega
+                    t)\,dt = 0$
                 </p>
-                $$ \begin{aligned} \int_{-\infty}^{\infty}\cos(2\pi\nu_0
-                t)\cos(2\pi\nu t)\,dt &= \frac{1}{2}\left[\delta(\nu_0-\nu) +
-                \delta(\nu_0+\nu)\right] \\ &=
-                \frac{1}{2}\left[\delta(\nu-\nu_0) + \delta(\nu+\nu_0)\right]
-                \\[8pt] \int_{-\infty}^{\infty}\cos(2\pi\nu_0 t)\sin(2\pi\nu
-                t)\,dt &= 0 \end{aligned} $$
+                $$ \begin{aligned} \int_{-\infty}^{\infty}\cos(\omega_0
+                t)\cos(\omega t)\,dt &=
+                \frac{1}{2}\left[2\pi\delta(\omega_0-\omega) +
+                2\pi\delta(\omega_0+\omega)\right] \\ &=
+                \pi\left[\delta(\omega-\omega_0) +
+                \delta(\omega+\omega_0)\right] \\[8pt]
+                \int_{-\infty}^{\infty}\cos(\omega_0 t)\sin(\omega t)\,dt &= 0
+                \end{aligned} $$
 
                 <br />
 
                 <p>Therefore</p>
-                $$ F(\nu) = \frac{1}{2}\left[\delta(\nu-\nu_0) +
-                \delta(\nu+\nu_0)\right] $$
+                $$ X(j\omega) = \pi\left[\delta(\omega-\omega_0) +
+                \delta(\omega+\omega_0)\right], \qquad \omega_0 = 1 $$
             </details>
-
-            <h2>Laplace Transform</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Forward Laplace Transform</th>
-                        <th>Inverse Laplace Transform</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>$$X(s) = \int_{0}^{\infty} x(t) e^{-st} \, dt$$</td>
-                        <td>
-                            $$x(t) = \frac{1}{2 \pi j} \int_{\sigma -
-                            j\infty}^{\sigma + j\infty} X(s) e^{st} \, ds$$
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
-                The Laplace Transform generalizes the Fourier transform by using
-                $s = \sigma + j\omega$ which allows it to handle exponential
-                terms as well as sinusoids. .
-            </p>
-
             <h2>Linear Time-Invariant Systems</h2>
 
             <span class="caption">Linear Time-Invariant Systems</span>
-            <span class="diagram" data-src="images/lti-system.svg"></span>
-
-            <blockquote>
-                <p>Linear systems are important because we can solve them.</p>
-                <cite>— Richard Feynman</cite>
-            </blockquote>
-
+            <span
+                class="diagram"
+                data-src="images/transfer-function.svg"
+            ></span>
             <p>
-                Linear Time-Invariant or LTI Systems are defined with three core
-                properties:
+                <i>Linear Time-Invariant or LTI Systems</i> are defined with
+                three core properties:
             </p>
             <ul class="property-list">
                 <li class="property-item">
@@ -235,9 +232,47 @@
                     <span>$x(t - a) \to y(t - a)$</span>
                 </li>
             </ul>
+
+            <blockquote>
+                <p>Linear systems are important because we can solve them.</p>
+                <cite>— Richard Feynman</cite>
+            </blockquote>
+
             <p>
-                The response of an LTI System to any arbitrary input can be
-                fully characterized through their impulse response.
+                With LTI Systems, given a system equation, it is possible to
+                calculate the system response to any arbitrary input using
+                mathematical concepts such as Laplace Transform, Transfer
+                Functions, and Impulse Responses. The following diagram outlines
+                the entire process:
+            </p>
+
+            <span class="caption"
+                >The General Process of Calculating the System Response Given
+                the System Equation
+            </span>
+            <span
+                class="diagram"
+                data-src="images/system-equation-to-system-response.svg"
+            ></span>
+
+            <p>
+                Considering the definition and properties of LTI Systems, their
+                response to any arbitrary input can be fully characterized
+                through their
+                <i>Impulse Response</i>. More specifically the output can be
+                calculated as an infinite sum of impulse responses using the
+                convolution integral:
+            </p>
+
+            <p>
+                $$y(t) = x(t) * g(t) = \int_{0}^{t} x(\tau) g(t - \tau) \,
+                d\tau$$
+            </p>
+
+            <p>
+                where $g(t)$ is the impulse response at time zero with initial
+                conditions set to zero, $x(t)$ is the arbitrary input, and
+                $y(t)$ is the system response to the input.
             </p>
 
             <span class="caption">Response to Impulse Input</span>
@@ -251,27 +286,61 @@
                 data-src="images/lti-system-impulse-response-sum.svg"
             ></span>
 
-            <h2>Transfer Functions</h2>
-
-            <span class="caption">Transfer Function Block Diagram</span>
-            <span
-                class="diagram"
-                data-src="images/transfer-function.svg"
-            ></span>
+            <p>
+                Applying the Laplace Transform to the convolution integral
+                results in the following:
+            </p>
+            <p>
+                $$X(s) G(s) = Y(s) \quad \text{or} \quad G(s) =
+                \frac{Y(s)}{X(s)}$$
+            </p>
+            <p>
+                where $G(s)$ is defined as the
+                <i>Transfer Function</i>. Despite the fact that transfer
+                function is defined as the Laplace Transform of the impulse
+                response, in practice it is not calcluated through the impulse
+                response, rather it's the other way around. Generally speaking,
+                transfer function is derived from the system equation, which
+                allows for calculation of the impulse response using
+                <i>Poles</i> and <i>Zeroes</i>:
+            </p>
+            <p>
+                $$\begin{gathered} G(s) = \frac{Y(s)}{X(s)} = \frac{(s - z_1)(s
+                - z_2)(s - z_3) \cdots (s - z_n)}{(s - p_1)(s - p_2)(s - p_3)
+                \cdots (s - p_n)} \\[8pt] \text{Zeros:} \quad s = z_1,\, z_2,\,
+                z_3,\, \dots,\, z_n \\ \text{Poles:} \quad s = p_1,\, p_2,\,
+                p_3,\, \dots,\, p_n \end{gathered}$$
+            </p>
 
             <p>
-                Considering the definition and properties of LTI Systems and
-                given an arbitrary input, the output can be calculated as an
-                infinite sum of impulse responses using the convolution
-                integral: $$y(t) = x(t) * g(t) = \int_{0}^{t} x(\tau) g(t -
-                \tau) \, d\tau$$ where $g(t)$ is the impulse response at time
-                zero with initial conditions set to zero. Applying the Laplace
-                Transform to the convolution integral results in the following:
-                $$X(s) G(s) = Y(s) \quad \text{or} \quad G(s) =
-                \frac{Y(s)}{X(s)}$$ where $G(s)$ is defined as the
-                <i>Transfer Function</i>.
+                Construction of the impulse response based on poles and zeroes
+                is done using partial fractions and inverse Laplace transform.
+                The previously stated general form needs to be broken down to
+                the following:
             </p>
+
+            <p>
+                $$
+                G(s)=\frac{A_1}{s-p_1}+\frac{A_2}{s-p_2}+\cdots+\frac{A_n}{s-p_n}
+                $$
+            </p>
+
+            <p>
+                The inverse Laplace transform of $\mathcal{L}^{-1}(G(s))$ can be
+                calculated using the Laplace transform lookup table:
+            </p>
+
+            <p>
+                $$\mathcal{L}^{-1}\left(\frac{1}{s-p}\right) = e^{pt}\,u(t)
+                \qquad u(t) = \begin{cases} 0, & t < 0 \\ 1, & t \ge 0
+                \end{cases}$$
+            </p>
+            <p>Therefore the impulse response is:</p>
+
+            <p>$$ g(t)=\bigl(A_1 e^{p_1 t}+A_2 e^{p_2 t}+\cdots\bigr)u(t) $$</p>
         </main>
+
+        <button class="theme-toggle" aria-label="Toggle theme">☾</button>
 
         <footer class="site-footer">
             <a href="https://github.com/Arvin-Mohammadi">Arvin Mohammadi</a>

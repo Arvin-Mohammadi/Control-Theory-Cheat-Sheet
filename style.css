@@ -8,6 +8,11 @@
     --highlight: #d93025;
 }
 
+[data-theme="dark"] {
+    --bg: #232928;
+    --text: #d7dedc;
+}
+
 * {
     box-sizing: border-box;
     scrollbar-width: thin;
@@ -45,19 +50,21 @@ h1 {
 }
 
 h2 {
+    /*color: var(--highlight);*/
     display: flex;
     align-items: center;
-    margin: 2em 0 0.6em;
+    margin: 2em 0 2em;
     font-size: 1.2em;
-    font-weight: 300;
+    font-weight: 400;
     opacity: 0.5;
 }
 
 h2::before {
+    /*color: var(--highlight);*/
     content: "";
     flex: 1;
-    border-bottom: 1px solid currentColor;
-    opacity: 0.67;
+    border-bottom: 2px solid currentColor;
+    opacity: 0.5;
     margin-right: 15px;
 }
 
@@ -76,6 +83,7 @@ p {
 
 i {
     color: var(--highlight);
+    font-weight: 300;
 }
 
 .subtitle {
@@ -83,6 +91,7 @@ i {
     font-size: 0.95em;
     margin: -0.4em 0 2em;
     opacity: 0.6;
+    font-weight: 300;
 }
 
 .subtitle a {
@@ -123,13 +132,12 @@ blockquote {
 
 blockquote p {
     margin: 0 0 0.25em;
-    font-style: italic;
+    /*font-style: italic;*/
     opacity: 0.85;
 }
 
 blockquote cite {
     display: block;
-    font-size: 0.95em;
     font-style: normal;
     opacity: 0.6;
     text-align: right;
@@ -149,11 +157,19 @@ blockquote cite {
     margin: 0;
     padding: 0;
     font-size: 1.2em;
-    font-weight: 300;
+    font-weight: 400;
     opacity: 0.5;
     cursor: pointer;
     list-style: none;
     user-select: none;
+}
+
+.collapsible > summary .line {
+    flex: 1;
+    height: 0;
+    border-bottom: 2px solid currentColor;
+    opacity: 0.5;
+    margin: 0 15px;
 }
 
 .collapsible[open] > summary {
@@ -172,14 +188,6 @@ blockquote cite {
 
 .collapsible[open] > summary .toggle {
     transform: rotate(90deg);
-}
-
-.collapsible > summary .line {
-    flex: 1;
-    height: 0;
-    border-bottom: 1px solid currentColor;
-    opacity: 0.67;
-    margin: 0 15px;
 }
 
 /* ╔══════════════════════════════════════════════════════════════════╗
@@ -260,13 +268,14 @@ td {
     max-width: 100%;
     height: auto;
     border-right: 16px solid color-mix(in srgb, currentColor 10%, transparent);
+    margin: 0 0 40px 0;
 }
 
 .caption {
     display: block;
     margin: 40px 0 0 0;
     font-size: 0.85em;
-    font-style: italic;
+    /*font-style: italic;*/
     text-align: left;
     opacity: 0.6;
 }
@@ -349,4 +358,51 @@ th {
 
 ::-webkit-scrollbar-corner {
     background: transparent;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  DARKMODE                                                        ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, currentColor 15%, transparent);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+    z-index: 101;
+    font-family: inherit;
+}
+
+.theme-toggle:hover,
+.theme-toggle:active {
+    opacity: 1;
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  THEME TRANSITION                                                ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        fill 0.25s ease,
+        stroke 0.25s ease !important;
 }

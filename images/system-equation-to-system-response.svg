@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 80" role="img" aria-label="Process block diagram: System Equation to Laplace Transform, Transfer Function, Poles and Zeroes, Impulse Response, and Response to Any Arbitrary Input">
+  <g font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="currentColor" stroke="none" text-anchor="middle">
+    
+    <path d="M 12,10 L 118,10 L 132,40 L 118,70 L 12,70 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="68" y="34.5">System</text>
+    <text x="68" y="54.5">Equation</text>
+
+    
+    <path d="M 138,10 L 250,10 L 264,40 L 250,70 L 138,70 L 152,40 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="201" y="34.5">Laplace</text>
+    <text x="201" y="54.5">Transform</text>
+
+    
+    <path d="M 270,10 L 378,10 L 392,40 L 378,70 L 270,70 L 284,40 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="331" y="34.5">Transfer</text>
+    <text x="331" y="54.5">Function</text>
+
+    
+    <path d="M 398,10 L 508,10 L 522,40 L 508,70 L 398,70 L 412,40 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="460" y="34.5">Poles and</text>
+    <text x="460" y="54.5">Zeroes</text>
+
+    
+    <path d="M 528,10 L 638,10 L 652,40 L 638,70 L 528,70 L 542,40 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="590" y="34.5">Impulse</text>
+    <text x="590" y="54.5">Response</text>
+
+    
+    <path d="M 658,10 L 800,10 L 814,40 L 800,70 L 658,70 L 672,40 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <text x="736" y="34.5">Response to Any</text>
+    <text x="736" y="54.5">Arbitrary Input</text>
+  </g>
+</svg>
