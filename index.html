@@ -338,6 +338,43 @@
             <p>Therefore the impulse response is:</p>
 
             <p>$$ g(t)=\bigl(A_1 e^{p_1 t}+A_2 e^{p_2 t}+\cdots\bigr)u(t) $$</p>
+
+            <p>
+                Taking the inverse Laplace transform of $G(s)$ is not necessary
+                in a practical sense, since the impulse response is more
+                mathematiaclly useful in the frequency domain as the transfer
+                function. Using the transfer function and the arbitrary input
+                mapped to the frequency domain, the system output can be
+                calculated as $y(t) =
+                \mathcal{L}^{-1}(Y(s))=\mathcal{L}^{-1}(G(s)X(s))$.
+            </p>
+
+            <h2>Bode Plot</h2>
+
+            <p>
+                <i>Bode Plot</i> shows a system's steady-state frequency
+                response. In other words, Bode plot is only used when the
+                transient exponential terms have died out and only the
+                sinusoidal response remains. Given a sinusoid function
+                $x(\omega, t)=A_{\text{input}} \ \sin(\omega t +
+                \phi_{\text{input}})$ as the system input results in a sinusoid
+                output of the same frequency $y(\omega, t)=A_{\text{output}} \
+                \sin(\omega t + \phi_{\text{output}})$. The only differences
+                between the input and the output of the system are the amplitude
+                and phase. The Bode plot aims to visually represent these two
+                values against the full range of frequencies.
+            </p>
+
+            <span class="caption">Bode Plot</span>
+            <span class="diagram" data-src="images/bode-plot.svg"></span>
+
+            <p>
+                More specifically, it plots gain and phase against logarithmic
+                frequency. Gain is expressed in decibels $\text{Gain} =
+                20\log_{10}\left(\frac{A_{\text{output}}}{A_{\text{input}}}\right)$
+                and phase is the shift between input and output at every given
+                frequency, in degrees.
+            </p>
         </main>
 
         <button class="theme-toggle" aria-label="Toggle theme">☾</button>
